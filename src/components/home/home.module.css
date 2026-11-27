@@ -116,7 +116,7 @@
   font-family: var(--font-family-heading);
   font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--kumys) 60%, transparent);
+  color: color-mix(in srgb, var(--kumys) 85%, transparent);
 }
 
 .serviceGlyph {
