@@ -27,7 +27,6 @@
 }
 
 /* ---------- Услуги ---------- */
-.cards,
 .features,
 .steps,
 .team,
@@ -40,7 +39,6 @@
 }
 
 @media (min-width: 768px) {
-  .cards,
   .team,
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -52,7 +50,6 @@
 }
 
 @media (min-width: 1280px) {
-  .cards,
   .team,
   .steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -63,69 +60,169 @@
   }
 }
 
-.cardLink {
+/* ---------- Услуги: зелёные карточки в стилистике логотипа (заказчик, 27.11.2026) ---------- */
+.services {
   display: grid;
-  gap: var(--space-1);
-  align-content: start;
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.cardMedia {
-  display: block;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  margin-bottom: var(--space-1);
-  /* Пока снимка услуги нет — спокойная плашка в цветах бренда, без «фото скоро». */
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--indigo) 88%, var(--willow)) 0%,
-    var(--willow) 100%
-  );
-}
-
-/* Пока снимка нет — подпись «Фото скоро» (заказчик пришлёт фото, CLAUDE.md, раздел 17). */
-.cardMedia {
+.serviceLink {
   position: relative;
-}
-
-.cardPending {
-  position: absolute;
-  left: var(--space-2);
-  bottom: var(--space-2);
-  color: color-mix(in srgb, var(--kumys) 80%, transparent);
-  font-size: var(--text-caption);
-}
-
-.cardMedia img {
-  display: block;
-  width: 100%;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: var(--space-2);
+  align-items: start;
   height: 100%;
-  object-fit: cover;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-2);
+  overflow: hidden;
+  color: var(--kumys);
+  text-decoration: none;
+  background: var(--forest);
+}
+
+/* Тонкая внутренняя рамка — как у этикетки-гравюры. */
+.serviceLink::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--kumys) 28%, transparent);
+  transition: border-color var(--duration-quick) var(--ease-steppe);
+  pointer-events: none;
+}
+
+.serviceMark {
+  position: absolute;
+  right: -12px;
+  bottom: -6px;
+  z-index: -1;
+  width: 150px;
+  height: auto;
+  stroke: color-mix(in srgb, var(--kumys) 14%, transparent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   transition: transform var(--duration-slow) var(--ease-steppe);
 }
 
+.serviceNum {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-3);
+  font-family: var(--font-family-heading);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--kumys) 60%, transparent);
+}
+
+.serviceGlyph {
+  width: 56px;
+  height: 56px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.serviceBody {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  padding-right: var(--space-2);
+}
+
+.serviceTitle {
+  font-family: var(--font-family-heading);
+  font-size: clamp(24px, 2vw, 32px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.serviceText {
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--kumys) 82%, var(--forest));
+}
+
+.serviceMore {
+  justify-self: start;
+  margin-top: var(--space-1);
+  padding-bottom: 2px;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid color-mix(in srgb, var(--kumys) 40%, transparent);
+}
+
+.serviceMore span {
+  display: inline-block;
+  transition: transform var(--duration-quick) var(--ease-steppe);
+}
+
 @media (hover: hover) {
-  .cardLink:hover .cardMedia img {
-    transform: scale(1.03);
+  .serviceLink:hover::before {
+    border-color: color-mix(in srgb, var(--kumys) 60%, transparent);
+  }
+
+  .serviceLink:hover .serviceMore span {
+    transform: translateX(4px);
+  }
+
+  .serviceLink:hover .serviceMark {
+    transform: translateY(-4px);
   }
 }
 
-.cardTitle {
-  font-family: var(--font-family-heading);
-  font-size: clamp(24px, 2vw, 32px);
-  line-height: 1.15;
-}
-
-.cardMore {
-  margin-top: var(--space-1);
-  font-weight: 600;
-}
-
-.cardLink:focus-visible {
-  outline: 2px solid currentColor;
+.serviceLink:focus-visible {
+  outline: 2px solid var(--forest);
   outline-offset: 4px;
+}
+
+/* Планшет и шире: рисунок сверху, карточки в сетку — ровной высоты. */
+@media (min-width: 768px) {
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+  }
+
+  .serviceLink {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-3);
+    min-height: 360px;
+    padding: var(--space-4) var(--space-3) var(--space-3);
+  }
+
+  .serviceGlyph {
+    width: 72px;
+    height: 72px;
+  }
+
+  .serviceMark {
+    width: 220px;
+  }
+
+  .serviceMore {
+    margin-top: var(--space-2);
+  }
+}
+
+@media (min-width: 1280px) {
+  .services {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceMark,
+  .serviceMore span,
+  .serviceLink::before {
+    transition: none;
+  }
 }
 
 /* ---------- Логотипы ---------- */

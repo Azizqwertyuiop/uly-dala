@@ -22,6 +22,7 @@ import { assetUrl } from "@/lib/assets/url";
 import type { Locale } from "@/lib/i18n";
 import { Link } from "@/lib/intl/navigation";
 import { GalleryGrid } from "./GalleryGrid";
+import { MountainMark, ServiceGlyph } from "./ServiceGlyph";
 import styles from "./home.module.css";
 
 /*
@@ -64,23 +65,17 @@ function Section({
 /**
  * Услуги карточками со ссылкой. Свадьба и кудалык, кофе-брейк и кейтеринг, аренда техники и фотобудка — по одной карточке
  * (решение заказчика 12.11.2026); отдельные страницы этих услуг остаются (SEO, раздел 11).
+ * Без фото (решение заказчика 27.11.2026): зелёные карточки в стилистике логотипа — номер,
+ * линейный рисунок, горы водяным знаком. Фото событий — на страницах форматов.
  */
 const SERVICE_CARDS = [
-  { key: "conference", href: "conference", photo: "conference" },
-  { key: "team-building", href: "team-building", photo: "team-building" },
-  { key: "coffee-catering", href: "catering", photo: "coffee-break" },
-  { key: "wedding-kudalyk", href: "wedding", photo: "wedding" },
-  { key: "private-party", href: "private-party", photo: "private-party" },
-  { key: "equipment-booth", href: "equipment-rental", photo: null },
+  { key: "conference", href: "conference" },
+  { key: "team-building", href: "team-building" },
+  { key: "coffee-catering", href: "catering" },
+  { key: "wedding-kudalyk", href: "wedding" },
+  { key: "private-party", href: "private-party" },
+  { key: "equipment-booth", href: "equipment-rental" },
 ] as const;
-
-/**
- * Свои снимки карточек услуг (не форматов): public/assets/photos/services/<slug>.jpg, 600×400.
- * TODO(client-data): оригинал аренды техники крупнее (сейчас — 300×400 из мессенджера).
- */
-const SERVICE_IMAGES: Partial<Record<string, string>> = {
-  "equipment-rental": assetUrl("/assets/photos/services/equipment-rental.jpg"),
-};
 
 type CombinedKey = "coffee-catering" | "wedding-kudalyk" | "equipment-booth";
 const isCombined = (key: string): key is CombinedKey =>
@@ -89,46 +84,32 @@ const isCombined = (key: string): key is CombinedKey =>
 export async function Services() {
   const t = await getTranslations("home.services");
   const f = await getTranslations("formats");
-  const pending = (await getTranslations("home.team"))("photoPending");
-  const cards = SERVICE_CARDS.map(({ key, href, photo }) => {
-    const title = isCombined(key)
+  const cards = SERVICE_CARDS.map(({ key, href }) => ({
+    key,
+    slug: href,
+    title: isCombined(key)
       ? t(`titles.${key}`)
-      : f(`${formats.find((x) => x.slug === key)!.key}.title`);
-    const shown = photo !== null && hasFormatPhoto(photo);
-    const own = SERVICE_IMAGES[href];
-    return {
-      slug: href,
-      title,
-      text: t(`cards.${key}`),
-      image: shown ? formatImage(photo) : (own ?? null),
-      srcSet: shown ? formatSrcSet(photo) : undefined,
-    };
-  });
+      : f(`${formats.find((x) => x.slug === key)!.key}.title`),
+    text: t(`cards.${key}`),
+  }));
   return (
     <Section id="services" title={t("title")} lead={t("lead")}>
-      <ul className={styles.cards}>
-        {cards.map((c) => (
-          <li key={c.slug} className={styles.card}>
-            <Link href={`/services/${c.slug}`} className={styles.cardLink} data-cta="format">
-              <span className={styles.cardMedia} aria-hidden="true">
-                {!c.image && <span className={styles.cardPending}>{pending}</span>}
-                {c.image && (
-                  // eslint-disable-next-line @next/next/no-img-element -- свои размеры и srcset
-                  <img
-                    src={c.image}
-                    srcSet={c.srcSet}
-                    sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
-                    alt=""
-                    width={1500}
-                    height={1000}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
+      <ul className={styles.services}>
+        {cards.map((c, i) => (
+          <li key={c.slug} className={styles.service}>
+            <Link href={`/services/${c.slug}`} className={styles.serviceLink} data-cta="format">
+              <MountainMark className={styles.serviceMark} />
+              <span className={styles.serviceNum} aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <span className={styles.cardTitle}>{c.title}</span>
-              <span className={type.body}>{c.text}</span>
-              <span className={styles.cardMore}>{t("more")} →</span>
+              <ServiceGlyph name={c.key} className={styles.serviceGlyph} />
+              <span className={styles.serviceBody}>
+                <span className={styles.serviceTitle}>{c.title}</span>
+                <span className={styles.serviceText}>{c.text}</span>
+                <span className={styles.serviceMore}>
+                  {t("more")} <span aria-hidden="true">→</span>
+                </span>
+              </span>
             </Link>
           </li>
         ))}
