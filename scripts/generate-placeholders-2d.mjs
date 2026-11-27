@@ -89,16 +89,16 @@ function assemblyStage(stage) {
   return parts.join("\n");
 }
 
-const dawnSky = ["#141824", "#1c2230", "#3a3550", "#c9824a"];
+const dawnSky = ["#161d10", "#2c3a1e", "#4a5a36", "#d9c79a"];
 const daySky = ["#b9c2c0", "#dcdfd8", "#ede6da"];
-const eveningSky = ["#1c2230", "#6b4a33", "#e0a060"];
-const nightSky = ["#0b0e15", "#141824", "#1c2230"];
+const eveningSky = ["#2c3a1e", "#6b4a33", "#e0a060"];
+const nightSky = ["#0c1009", "#161d10", "#2c3a1e"];
 const fireSky = ["#120d0b", "#2a1b14", "#6b4a33"];
 
 const files = {
   dawn: frame({ sky: dawnSky, glow: "#e8a060", ground: "#10131a", extra: horse(1080) }),
   assembly: frame({
-    sky: ["#6f7a86", "#b9b7ab", "#ede6da"],
+    sky: ["#7d8a6a", "#c4c3a8", "#ede6da"],
     glow: "#f2d2a0",
     ground: "#5d5c4a",
     extra: yurt(800, 900, "#3b3128", 130),
@@ -107,7 +107,7 @@ const files = {
     ["kerege", "uyki", "shanyrak", "kiiz"].map((part, stage) => [
       `assembly-${part}`,
       frame({
-        sky: ["#6f7a86", "#b9b7ab", "#ede6da"],
+        sky: ["#7d8a6a", "#c4c3a8", "#ede6da"],
         glow: "#f2d2a0",
         ground: "#5d5c4a",
         extra: assemblyStage(stage),
@@ -115,7 +115,7 @@ const files = {
     ]),
   ),
   pillar: frame({
-    sky: ["#0d0f14", "#1c2230", "#2a2320"],
+    sky: ["#0e120b", "#2c3a1e", "#2a2320"],
     glow: "#f7f4ee",
     ground: "#14110f",
     extra: pillar,

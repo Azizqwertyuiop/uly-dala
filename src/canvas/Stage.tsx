@@ -455,7 +455,7 @@ function Runtime({
     <>
       {/* Свет — и для слоя степи (юрта, площадки «Дня»): в three.js свет тоже фильтруется слоями. */}
       <hemisphereLight
-        args={["#f7f4ee", "#6b4a33", LIGHT_DAY.hemi]}
+        args={["#f7f4ee", "#424f2d", LIGHT_DAY.hemi]}
         ref={(light) => {
           bothLayers(light);
           sceneLights.hemi = light;

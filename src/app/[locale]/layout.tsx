@@ -35,7 +35,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#1C2230",
+  themeColor: "#2C3A1E",
 };
 
 /** Плашка предлагает только языки с готовым текстом (kk — когда напишет копирайтер). */

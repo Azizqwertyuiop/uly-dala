@@ -1,0 +1,37 @@
+/* Знак 295×160, надпись 426×64 (public/assets/brand). Ширину задаёт родитель через className. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6%;
+  color: inherit;
+}
+
+.mark,
+.text {
+  display: block;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+}
+
+.mark {
+  flex: 0 0 38%;
+  aspect-ratio: 295 / 160;
+  mask-image: var(--logo-mark);
+}
+
+.text {
+  flex: 1 1 auto;
+  aspect-ratio: 426 / 64;
+  mask-image: var(--logo-text);
+}
+
+/* Высокая контрастность Windows: фон заливки заменяется системным цветом текста. */
+@media (forced-colors: active) {
+  .mark,
+  .text {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

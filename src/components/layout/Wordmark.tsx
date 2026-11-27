@@ -1,26 +1,25 @@
+import { assetUrl } from "@/lib/assets/url";
+import styles from "./Wordmark.module.css";
+
 /*
- * TODO(brand): временный вордмарк. Финальный знак ULY DALA — отдельный SVG от дизайнера,
- * не набирается шрифтом (CLAUDE.md, раздел 4). Здесь — заглушка той же геометрии.
+ * Логотип ULY DALA (от заказчика, 27.11.2026): горы с солнцем + надпись.
+ * Маски PNG (scripts/brand-logo.mjs), цвет — currentColor: знак сам подстраивается под тон секции.
+ * Ширину задаёт className; имя для скринридера — у ссылки-обёртки.
  */
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 168 28"
-      width="168"
-      height="28"
+    <span
+      className={`${styles.logo} ${className ?? ""}`}
       aria-hidden="true"
-      focusable="false"
+      style={
+        {
+          "--logo-mark": `url(${assetUrl("/assets/brand/logo-mark.png")})`,
+          "--logo-text": `url(${assetUrl("/assets/brand/logo-text.png")})`,
+        } as React.CSSProperties
+      }
     >
-      <text
-        x="0"
-        y="20"
-        fill="currentColor"
-        style={{ font: "500 22px var(--font-family-heading)", letterSpacing: "0.08em" }}
-      >
-        ULY DALA
-      </text>
-      <rect x="0" y="26" width="168" height="1" fill="currentColor" opacity="0.5" />
-    </svg>
+      <span className={styles.mark} />
+      <span className={styles.text} />
+    </span>
   );
 }

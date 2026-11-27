@@ -6,13 +6,13 @@
 export const palette = {
   felt: "#EDE6DA",
   wormwood: "#8A9283",
-  indigo: "#1C2230",
-  willow: "#6B4A33",
+  indigo: "#2C3A1E",
+  willow: "#424F2D",
   kumys: "#F7F4EE",
   /** Зелёный логотипа — карточки услуг (заказчик, 27.11.2026). */
   forest: "#485C2D",
   /** Единственный акцент, ≤ 2% площади экрана. */
-  ember: "#E0602A",
+  ember: "#485C2D",
 } as const;
 
 export type PaletteToken = keyof typeof palette;
