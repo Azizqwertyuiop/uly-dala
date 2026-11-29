@@ -120,7 +120,8 @@ test.describe("меню", () => {
     ]) {
       await expect(menu.locator(`a[href="/ru#${id}"]`)).toHaveCount(1);
     }
-    await expect(menu.locator('a[href="/ru/services/kudalyk"]')).toHaveCount(1);
+    // Страниц услуг нет (решение заказчика 29.11.2026).
+    await expect(menu.locator('a[href*="/services/"]')).toHaveCount(0);
     await expect(menu.locator('a[href="/ru/fazenda"]')).toHaveCount(1);
     await expect(menu.locator('a[hreflang="kk"]')).toHaveCount(1);
     await expect(menu.getByRole("button", { name: /Звук/ })).toHaveAttribute(

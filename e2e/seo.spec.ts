@@ -106,24 +106,12 @@ test.describe("метаданные и JSON-LD всех индексируемы
         if (path === "") expect(types).toEqual(["Organization", "LocalBusiness", "Place"]);
         if (path === "/fazenda") expect(types).toEqual(["Place"]);
         if (path.startsWith("/cases/")) expect(types).toEqual(["CreativeWork"]);
-        if (path.startsWith("/services/")) {
-          expect(types).toEqual(["FAQPage"]);
-          // Ответы FAQ — видимым текстом на странице (без скрытого текста).
-          const faq = blocks[0] as unknown as {
-            mainEntity: { name: string; acceptedAnswer: { text: string } }[];
-          };
-          const visible = text(doc);
-          for (const q of faq.mainEntity) {
-            expect(visible).toContain(norm(q.name));
-            expect(visible).toContain(norm(q.acceptedAnswer.text));
-          }
-        }
       }
     });
   }
 
   test("OG-изображения отдаются (JPEG 1200×630)", async ({ request }) => {
-    const doc = await html(request, "/ru/services/wedding");
+    const doc = await html(request, "/ru/fazenda");
     const og = new URL(attr(doc, /<meta property="og:image" content="([^"]+)"/)!);
     const r = await request.get(og.pathname);
     expect(r.status()).toBe(200);
@@ -162,18 +150,16 @@ test.describe("запросы — в видимом тексте, без скр�
     ru: [
       ["", "ивент-агентство"],
       ["", "Алматы"],
-      ["/services/conference", "Организация конференций"],
-      ["/services/kudalyk", "Кудалык"],
-      ["/services/wedding", "площадке у подножия гор под Алматы"],
-      ["/services/team-building", "Тимбилдинг"],
+      ["", "Конференция"],
+      ["", "Свадьба и кудалык"],
+      ["", "Тимбилдинг"],
     ],
     en: [
       ["", "event agency"],
       ["", "Almaty"],
-      ["/services/conference", "Conference organization"],
-      ["/services/kudalyk", "Kudalyk"],
-      ["/services/wedding", "venue at the foot of the mountains near Almaty"],
-      ["/services/team-building", "Team building"],
+      ["", "Conference"],
+      ["", "Wedding and kudalyk"],
+      ["", "Team building"],
     ],
   } as const;
   for (const [locale, list] of Object.entries(queries)) {

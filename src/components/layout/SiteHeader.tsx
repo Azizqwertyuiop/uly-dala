@@ -7,8 +7,6 @@ import {
   telHref,
   whatsappHref,
 } from "@/content/contacts";
-import { formats } from "@/content/formats";
-import { services } from "@/content/services";
 import type { Locale } from "@/lib/i18n";
 import { Link } from "@/lib/intl/navigation";
 import layout from "@/components/ui/layout.module.css";
@@ -25,18 +23,15 @@ import styles from "./SiteHeader.module.css";
  */
 export async function SiteHeader() {
   const locale = (await getLocale()) as Locale;
-  const [common, brand, menu, footer, nav, formatsT, world, languages, servicesT] =
-    await Promise.all([
-      getTranslations("common"),
-      getTranslations("brand"),
-      getTranslations("menu"),
-      getTranslations("footer"),
-      getTranslations("home.nav"),
-      getTranslations("formats"),
-      getTranslations("world"),
-      getTranslations("languages"),
-      getTranslations("services"),
-    ]);
+  const [common, brand, menu, footer, nav, world, languages] = await Promise.all([
+    getTranslations("common"),
+    getTranslations("brand"),
+    getTranslations("menu"),
+    getTranslations("footer"),
+    getTranslations("home.nav"),
+    getTranslations("world"),
+    getTranslations("languages"),
+  ]);
 
   return (
     <HeaderShell>
@@ -76,14 +71,6 @@ export async function SiteHeader() {
               { id: "brief", name: nav("contact") },
             ]}
             pages={[
-              ...formats.map((f) => ({
-                href: `/services/${f.slug}`,
-                label: formatsT(`${f.key}.title`),
-              })),
-              ...services.map((s) => ({
-                href: `/services/${s.slug}`,
-                label: servicesT(`${s.key}.title`),
-              })),
               { href: "/fazenda", label: world("fazendaLink") },
               { href: "/privacy", label: footer("privacy") },
             ]}

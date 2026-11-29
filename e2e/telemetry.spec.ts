@@ -164,17 +164,6 @@ test.describe("аналитика: события видны в отладке �
     await expect
       .poll(() => names(page))
       .toEqual(expect.arrayContaining(["brief_start", "brief_submit", "visit_request"]));
-
-    // Карточка услуги на главной — событие CTA с разделом.
-    await page.goto("/ru?quality=fallback");
-    const card = page.locator('#services a[href="/ru/services/equipment-rental"]');
-    await card.evaluate((a) => a.addEventListener("click", (e) => e.preventDefault()));
-    await card.click();
-    await expect.poll(() => names(page)).toContain("cta");
-    expect((await events(page)).find((e) => e.name === "cta")?.props).toEqual({
-      cta: "format",
-      place: "services",
-    });
   });
 
   test("сервер отклоняет чужие поля и персональные данные", async ({ request }) => {

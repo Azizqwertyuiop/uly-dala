@@ -193,20 +193,6 @@ test.describe("раскладки", () => {
 });
 
 test.describe("модальное окно и предзаполнение", () => {
-  test("«Обсудить кудалык» на странице формата открывает бриф с выбранным кудалыком", async ({
-    page,
-  }) => {
-    await page.goto("/ru/services/kudalyk");
-    const cta = page.getByRole("link", { name: "Обсудить кудалык" });
-    await cta.click();
-    const dialog = page.getByRole("dialog", { name: "Расскажите о событии" });
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("radio", { name: "Кудалык" })).toBeChecked();
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
-    await expect(cta).toBeFocused();
-  });
-
   test("«Запросить меню» — мини-форма, тот же эндпоинт", async ({ page }) => {
     await page.goto("/ru/request/menu");
     const dialog = page.locator("main");

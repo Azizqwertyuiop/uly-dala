@@ -9,7 +9,7 @@ export function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 }
 
-/** Путь страницы внутри языка: "" — главная, "/fazenda", "/services/kudalyk"… */
+/** Путь страницы внутри языка: "" — главная, "/fazenda", "/cases/…" */
 export type PagePath = "" | `/${string}`;
 
 export const localePath = (locale: Locale, path: PagePath) => `/${locale}${path}`;

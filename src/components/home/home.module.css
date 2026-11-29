@@ -60,175 +60,59 @@
   }
 }
 
-/* ---------- Услуги: зелёные карточки в стилистике логотипа (заказчик, 27.11.2026) ---------- */
+/* ---------- Услуги: простой список (решение заказчика 29.11.2026) ---------- */
 .services {
   display: grid;
-  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--indigo) 18%, transparent);
 }
 
 .service {
-  display: flex;
-}
-
-.serviceLink {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding: var(--space-3);
-  color: var(--kumys);
-  text-decoration: none;
-  background: var(--forest);
-}
-
-/* Тонкая внутренняя рамка — как у этикетки-гравюры. */
-.serviceLink::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  z-index: -1;
-  border: 1px solid color-mix(in srgb, var(--kumys) 22%, transparent);
-  transition: border-color var(--duration-quick) var(--ease-steppe);
-  pointer-events: none;
-}
-
-.serviceHead {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: var(--space-2);
-}
-
-.serviceGlyph {
-  width: 48px;
-  height: 48px;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--indigo) 18%, transparent);
 }
 
 .serviceNum {
+  grid-row: span 2;
+  padding-top: 6px;
   font-family: var(--font-family-heading);
   font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--kumys) 85%, transparent);
+  color: var(--willow);
 }
 
 .serviceTitle {
+  margin: 0;
   font-family: var(--font-family-heading);
-  font-size: clamp(24px, 2vw, 30px);
-  line-height: 1.1;
-  text-wrap: balance;
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--indigo);
 }
 
 .serviceText {
-  margin-top: var(--space-1);
-  font-size: 15px;
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--kumys) 86%, var(--forest));
-}
-
-/* «Что входит»: тонкая линия-горизонт и три пункта с точкой-солнцем, как на логотипе. */
-.serviceLabel {
-  margin-top: var(--space-2);
-  padding-top: var(--space-2);
-  font-size: var(--text-caption);
-  letter-spacing: 0.01em;
-  color: color-mix(in srgb, var(--kumys) 85%, transparent);
-  border-top: 1px solid color-mix(in srgb, var(--kumys) 22%, transparent);
-}
-
-.servicePoints {
-  display: grid;
-  gap: 6px;
+  max-width: 52ch;
   margin: var(--space-1) 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 15px;
-  line-height: 1.4;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--willow);
 }
 
-.servicePoints li {
-  position: relative;
-  padding-left: 18px;
-}
-
-.servicePoints li::before {
-  content: "";
-  position: absolute;
-  top: 0.5em;
-  left: 2px;
-  width: 6px;
-  height: 6px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-
-.serviceMore {
-  align-self: flex-start;
-  margin-top: var(--space-3);
-  padding-bottom: 2px;
-  font-size: var(--text-caption);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  border-bottom: 1px solid color-mix(in srgb, var(--kumys) 40%, transparent);
-}
-
-.serviceMore span {
-  display: inline-block;
-  transition: transform var(--duration-quick) var(--ease-steppe);
-}
-
-@media (hover: hover) {
-  .serviceLink:hover::before {
-    border-color: color-mix(in srgb, var(--kumys) 55%, transparent);
-  }
-
-  .serviceLink:hover .serviceMore span {
-    transform: translateX(4px);
-  }
-}
-
-.serviceLink:focus-visible {
-  outline: 2px solid var(--forest);
-  outline-offset: 4px;
-}
-
-/* Планшет и шире: сетка, карточки ровной высоты, «Подробнее» прижато к низу. */
-@media (min-width: 768px) {
+/* Широкий экран: два столбца, линии между строками сохраняются. */
+@media (min-width: 1024px) {
   .services {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--grid-gutter);
+    column-gap: calc(var(--grid-gutter) * 3);
+    border-top: 0;
   }
 
-  .serviceLink {
-    padding: var(--space-4) var(--space-3) var(--space-3);
-  }
-
-  .serviceMore {
-    margin-top: auto;
-  }
-
-  .servicePoints {
-    margin-bottom: var(--space-3);
-  }
-}
-
-@media (min-width: 1280px) {
-  .services {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .serviceMore span,
-  .serviceLink::before {
-    transition: none;
+  .service:nth-child(-n + 2) {
+    border-top: 1px solid color-mix(in srgb, var(--indigo) 18%, transparent);
   }
 }
 

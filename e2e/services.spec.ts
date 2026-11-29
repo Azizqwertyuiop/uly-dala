@@ -1,41 +1,32 @@
 import { expect, test } from "@playwright/test";
 
 /*
- * Услуги на любой площадке (решение заказчика 16.10.2026): кейтеринг, аренда техники, фотобудка.
- * Карточки «Что мы делаем» на главной → страницы /services/<slug> → бриф с типом заявки.
+ * «Что мы делаем» — простой список на главной, без ссылок и без отдельных страниц услуг
+ * (решение заказчика 29.11.2026). Старые адреса /services/* ведут к списку на главной.
  */
 
-test("главная: шесть карточек «Что мы делаем» ведут на страницы услуг", async ({ page }) => {
+test("главная: шесть услуг списком, никуда не ведут", async ({ page }) => {
   await page.goto("/ru?quality=fallback");
-  const cards = page.locator("#services li a");
-  await expect(cards).toHaveCount(6);
-  for (const slug of ["conference", "team-building", "catering", "wedding", "equipment-rental"])
-    await expect(page.locator(`#services a[href="/ru/services/${slug}"]`)).toHaveCount(1);
-  await page.locator('#services a[href="/ru/services/equipment-rental"]').click();
-  await expect(page).toHaveURL(/\/ru\/services\/equipment-rental$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Аренда техники");
-  for (const item of ["LED-экраны", "Кофемашины", "Фотобудка"])
-    await expect(page.getByRole("listitem").filter({ hasText: item }).first()).toBeVisible();
+  const items = page.locator("#services ol > li");
+  await expect(items).toHaveCount(6);
+  await expect(page.locator("#services ol a")).toHaveCount(0);
+  for (const title of [
+    "Конференция",
+    "Тимбилдинг",
+    "Свадьба и кудалык",
+    "Аренда техники и фотобудка",
+  ])
+    await expect(items.getByRole("heading", { name: title, exact: true })).toBeVisible();
 });
 
-for (const [slug, cta, label] of [
-  ["catering", "Обсудить кейтеринг", "Кейтеринг"],
-  ["equipment-rental", "Запросить технику", "Аренда техники"],
-  ["photo-booth", "Забронировать фотобудку", "Аренда техники"],
-] as const) {
-  test(`${slug}: CTA открывает бриф с типом заявки «${label}»`, async ({ page }) => {
-    await page.goto(`/ru/services/${slug}`);
-    await page.getByRole("link", { name: cta }).click();
-    const dialog = page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("radio", { name: label })).toBeChecked();
+test("ссылок на страницы услуг нет нигде на главной", async ({ page }) => {
+  await page.goto("/ru?quality=fallback");
+  await expect(page.locator('a[href*="/services/"]')).toHaveCount(0);
+});
+
+for (const path of ["/ru/services/conference", "/en/services/catering"])
+  test(`${path} → список услуг на главной`, async ({ request }) => {
+    const r = await request.get(path, { maxRedirects: 0 });
+    expect([307, 308]).toContain(r.status());
+    expect(r.headers()["location"]).toMatch(/^\/(ru|en)#services$/);
   });
-}
-
-test("меню: страницы услуг рядом с форматами", async ({ page }) => {
-  await page.goto("/ru");
-  await page.locator('header button[aria-haspopup="dialog"]').click();
-  const menu = page.getByRole("dialog");
-  for (const name of ["Кейтеринг", "Аренда техники", "Фотобудка"])
-    await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
-});

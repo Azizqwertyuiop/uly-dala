@@ -22,7 +22,6 @@ import { assetUrl } from "@/lib/assets/url";
 import type { Locale } from "@/lib/i18n";
 import { Link } from "@/lib/intl/navigation";
 import { GalleryGrid } from "./GalleryGrid";
-import { ServiceGlyph } from "./ServiceGlyph";
 import styles from "./home.module.css";
 
 /*
@@ -68,13 +67,14 @@ function Section({
  * Без фото (решение заказчика 27.11.2026): зелёные карточки в стилистике логотипа — номер,
  * линейный рисунок, горы водяным знаком. Фото событий — на страницах форматов.
  */
-const SERVICE_CARDS = [
-  { key: "conference", href: "conference" },
-  { key: "team-building", href: "team-building" },
-  { key: "coffee-catering", href: "catering" },
-  { key: "wedding-kudalyk", href: "wedding" },
-  { key: "private-party", href: "private-party" },
-  { key: "equipment-booth", href: "equipment-rental" },
+/* Услуги — простой список без ссылок и без отдельных страниц (решение заказчика 29.11.2026). */
+const SERVICE_ITEMS = [
+  "conference",
+  "team-building",
+  "coffee-catering",
+  "wedding-kudalyk",
+  "private-party",
+  "equipment-booth",
 ] as const;
 
 type CombinedKey = "coffee-catering" | "wedding-kudalyk" | "equipment-booth";
@@ -84,42 +84,26 @@ const isCombined = (key: string): key is CombinedKey =>
 export async function Services() {
   const t = await getTranslations("home.services");
   const f = await getTranslations("formats");
-  const cards = SERVICE_CARDS.map(({ key, href }) => ({
+  const items = SERVICE_ITEMS.map((key) => ({
     key,
-    slug: href,
     title: isCombined(key)
       ? t(`titles.${key}`)
       : f(`${formats.find((x) => x.slug === key)!.key}.title`),
     text: t(`cards.${key}`),
-    points: (["one", "two", "three"] as const).map((n) => t(`points.${key}.${n}`)),
   }));
   return (
     <Section id="services" title={t("title")} lead={t("lead")}>
-      <ul className={styles.services}>
-        {cards.map((c, i) => (
-          <li key={c.slug} className={styles.service}>
-            <Link href={`/services/${c.slug}`} className={styles.serviceLink} data-cta="format">
-              <span className={styles.serviceHead}>
-                <ServiceGlyph name={c.key} className={styles.serviceGlyph} />
-                <span className={styles.serviceNum} aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </span>
-              <span className={styles.serviceTitle}>{c.title}</span>
-              <span className={styles.serviceText}>{c.text}</span>
-              <span className={styles.serviceLabel}>{t("included")}</span>
-              <ul className={styles.servicePoints}>
-                {c.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-              <span className={styles.serviceMore}>
-                {t("more")} <span aria-hidden="true">→</span>
-              </span>
-            </Link>
+      <ol className={styles.services}>
+        {items.map((item, i) => (
+          <li key={item.key} className={styles.service}>
+            <span className={styles.serviceNum} aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 className={styles.serviceTitle}>{item.title}</h3>
+            <p className={styles.serviceText}>{item.text}</p>
           </li>
         ))}
-      </ul>
+      </ol>
     </Section>
   );
 }

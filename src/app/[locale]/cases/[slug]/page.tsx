@@ -76,10 +76,7 @@ export default async function CasePage({ params }: PageProps<"/[locale]/cases/[s
           </p>
           {format && (
             <p className={type.body}>
-              {t("format")}:{" "}
-              <Link href={`/services/${format.slug}`} className={type.link}>
-                {formatsT(`${format.key}.title`)}
-              </Link>
+              {t("format")}: {formatsT(`${format.key}.title`)}
             </p>
           )}
         </div>

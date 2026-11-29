@@ -111,40 +111,6 @@ const en: Messages = {
         "equipment-booth":
           "Sound, light, LED screens, coffee machines and a photo booth — for any event.",
       },
-      included: "What’s included",
-      // TODO(en-review) TODO(client-copy)
-      points: {
-        conference: {
-          one: "Venue, registration and wayfinding",
-          two: "Stage, sound, light and LED screens — our own",
-          three: "Coffee breaks and lunch by our chef",
-        },
-        "team-building": {
-          one: "A programme built around team goals",
-          two: "At our fazenda in the foothills or in the city",
-          three: "Host, props and food",
-        },
-        "coffee-catering": {
-          one: "Coffee from our own machines",
-          two: "Buffets and banquets by our chef",
-          three: "Traditional dastarkhan",
-        },
-        "wedding-kudalyk": {
-          one: "Script and order of traditions",
-          two: "Decor, sound, light and banquet",
-          three: "Coordination of the whole day",
-        },
-        "private-party": {
-          one: "Anniversaries, birthdays, family dates",
-          two: "Venue, decor and menu",
-          three: "Music, light and photo booth",
-        },
-        "equipment-booth": {
-          one: "Sound, light and LED screens",
-          two: "Coffee machines and photo booth",
-          three: "On its own or with an event",
-        },
-      },
     },
     clients: {
       title: "Trusted by",

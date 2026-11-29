@@ -31,6 +31,16 @@ const nextConfig: NextConfig = {
       ...deliveryHeaders(),
     ];
   },
+  async redirects() {
+    // Страницы услуг убраны (решение заказчика 29.11.2026): старые ссылки ведут к списку на главной.
+    return [
+      {
+        source: "/:locale(kk|ru|en)/services/:slug*",
+        destination: "/:locale#services",
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     // Корень без перенаправления (CLAUDE.md, раздел 11): / показывает страницу языка по умолчанию,
     // canonical — /ru (без дубля). Язык браузера предлагает плашка (LanguageSuggest), а не редирект.
