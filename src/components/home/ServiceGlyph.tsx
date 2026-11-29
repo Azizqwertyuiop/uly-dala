@@ -76,21 +76,4 @@ export function ServiceGlyph({ name, className }: { name: GlyphKey; className?: 
   );
 }
 
-/** Горы со штриховкой и солнцем — как на логотипе; водяной знак карточки. */
-export function MountainMark({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 200 110"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <circle cx="150" cy="22" r="13" />
-      <path d="M4 104c20-8 34-20 52-38l12 8 34-58 30 42 14-18 50 64Z" />
-      <path d="M72 100l26-44M84 102l22-38M96 103l16-28M108 104l10-18M138 104l12-20M150 104l8-14M162 104l5-8" />
-    </svg>
-  );
-}
-
 export type { GlyphKey };

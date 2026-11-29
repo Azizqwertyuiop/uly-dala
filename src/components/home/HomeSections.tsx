@@ -22,7 +22,7 @@ import { assetUrl } from "@/lib/assets/url";
 import type { Locale } from "@/lib/i18n";
 import { Link } from "@/lib/intl/navigation";
 import { GalleryGrid } from "./GalleryGrid";
-import { MountainMark, ServiceGlyph } from "./ServiceGlyph";
+import { ServiceGlyph } from "./ServiceGlyph";
 import styles from "./home.module.css";
 
 /*
@@ -91,6 +91,7 @@ export async function Services() {
       ? t(`titles.${key}`)
       : f(`${formats.find((x) => x.slug === key)!.key}.title`),
     text: t(`cards.${key}`),
+    points: (["one", "two", "three"] as const).map((n) => t(`points.${key}.${n}`)),
   }));
   return (
     <Section id="services" title={t("title")} lead={t("lead")}>
@@ -98,17 +99,22 @@ export async function Services() {
         {cards.map((c, i) => (
           <li key={c.slug} className={styles.service}>
             <Link href={`/services/${c.slug}`} className={styles.serviceLink} data-cta="format">
-              <MountainMark className={styles.serviceMark} />
-              <span className={styles.serviceNum} aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <ServiceGlyph name={c.key} className={styles.serviceGlyph} />
-              <span className={styles.serviceBody}>
-                <span className={styles.serviceTitle}>{c.title}</span>
-                <span className={styles.serviceText}>{c.text}</span>
-                <span className={styles.serviceMore}>
-                  {t("more")} <span aria-hidden="true">→</span>
+              <span className={styles.serviceHead}>
+                <ServiceGlyph name={c.key} className={styles.serviceGlyph} />
+                <span className={styles.serviceNum} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
+              </span>
+              <span className={styles.serviceTitle}>{c.title}</span>
+              <span className={styles.serviceText}>{c.text}</span>
+              <span className={styles.serviceLabel}>{t("included")}</span>
+              <ul className={styles.servicePoints}>
+                {c.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <span className={styles.serviceMore}>
+                {t("more")} <span aria-hidden="true">→</span>
               </span>
             </Link>
           </li>
