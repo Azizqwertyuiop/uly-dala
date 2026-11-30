@@ -72,6 +72,7 @@ const en: Messages = {
   },
   // TODO(client-copy) TODO(en-review)
   home: {
+    swipe: "Swipe →",
     hero: {
       eyebrow: "ULY DALA event agency",
       title: "Turnkey event management in Almaty",

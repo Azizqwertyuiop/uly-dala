@@ -444,13 +444,17 @@
     opacity var(--duration-quick) var(--ease-exit);
 }
 
-/* На телефоне места меньше — манифест уходит уже со второго этапа. */
+/*
+ * На телефоне места меньше: первый экран уходит, как только юрта начала собираться,
+ * иначе подпись первого этапа ложится поверх заголовка (заказчик, 30.11.2026).
+ */
 @media (max-width: 767px) {
   :global(html[data-canvas="ready"])
-    .assemblyStage[data-phase="uyki"]
+    .assemblyStage:not([data-building="false"])
     .assemblyText:not(:focus-within) {
     transform: translateY(-24px);
     opacity: 0;
+    pointer-events: none;
     transition:
       transform var(--duration-quick) var(--ease-exit),
       opacity var(--duration-quick) var(--ease-exit);
@@ -618,8 +622,9 @@
   .rotate:not([aria-disabled="true"]) .rotateHintTouch {
     display: block;
     position: absolute;
+    /* Сверху, под хедером: снизу её накрывали подпись этапа и кнопка WhatsApp. */
+    top: calc(var(--space-12) + env(safe-area-inset-top));
     right: var(--grid-margin);
-    bottom: var(--space-4);
     padding: 2px var(--space-1);
     background: var(--felt);
     font-size: 13px;

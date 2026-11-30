@@ -4,12 +4,18 @@
  */
 
 .section {
-  padding-block: clamp(64px, 10vh, 120px);
+  padding-block: clamp(48px, 10vh, 120px);
 }
 
 .inner {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    gap: var(--space-6);
+  }
 }
 
 .head {
@@ -414,18 +420,11 @@
   font-size: clamp(17px, 1.2vw, 20px);
 }
 
-/* Скриншоты разной высоты — колонками, целиком (без обрезки). */
+/* Скриншоты разной высоты — колонками, целиком (без обрезки); на телефоне — лента. */
 .reviewShots {
   margin: 0;
   padding: 0;
   list-style: none;
-  columns: 1;
-  column-gap: var(--grid-gutter);
-}
-
-.reviewShot {
-  margin-bottom: var(--grid-gutter);
-  break-inside: avoid;
 }
 
 .reviewShot img {
@@ -435,15 +434,81 @@
   border-radius: 12px;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 768px) {
   .reviewShots {
     columns: 2;
+    column-gap: var(--grid-gutter);
+  }
+
+  .reviewShot {
+    margin-bottom: var(--grid-gutter);
+    break-inside: avoid;
   }
 }
 
 @media (min-width: 1024px) {
   .reviewShots {
     columns: 3;
+  }
+}
+
+/*
+ * Телефон (основной экран сайта, заказчик 30.11.2026): отзывы, команда и карусели —
+ * ленты на всю ширину экрана, листаются свайпом, край следующей карточки зовёт листать.
+ */
+@media (max-width: 767px) {
+  .reviewShots,
+  .team,
+  .gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--grid-margin));
+    padding: 0 var(--grid-margin) var(--space-1);
+    scroll-padding-inline: var(--grid-margin);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .reviewShots::-webkit-scrollbar,
+  .team::-webkit-scrollbar,
+  .gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reviewShots > li,
+  .team > li,
+  .gallery > li {
+    scroll-snap-align: start;
+  }
+
+  .reviewShots {
+    grid-auto-columns: 84%;
+    align-items: start;
+  }
+
+  .team {
+    grid-auto-columns: 72%;
+  }
+
+  .gallery {
+    grid-auto-columns: 80%;
+  }
+}
+
+.swipeHint {
+  display: none;
+}
+
+@media (max-width: 767px) and (hover: none) {
+  .swipeHint {
+    display: block;
+    margin-top: calc(-1 * var(--space-2));
+    font-size: var(--text-caption);
+    color: var(--tone-muted);
   }
 }
 

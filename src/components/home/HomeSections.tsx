@@ -114,6 +114,7 @@ export async function Services() {
  */
 export async function Clients() {
   const t = await getTranslations("home.clients");
+  const home = await getTranslations("home");
   const locale = (await getLocale()) as Locale;
   return (
     <Section id="reviews" title={t("title")} lead={t("lead")}>
@@ -140,6 +141,9 @@ export async function Clients() {
       </div>
       <div className={styles.proof}>
         <h3 className={styles.subTitle}>{t("reviewsLabel")}</h3>
+        <p className={styles.swipeHint} aria-hidden="true">
+          {home("swipe")}
+        </p>
         <ul className={styles.reviewShots}>
           {reviewShots.map((shot, i) => (
             <li key={shot.name} className={styles.reviewShot}>
@@ -306,8 +310,12 @@ export async function Fazenda() {
 /** Команда: три организатора; пока фото нет — рамка «Фото скоро» (TODO(client-data)). */
 export async function Team() {
   const t = await getTranslations("home.team");
+  const home = await getTranslations("home");
   return (
     <Section id="team" title={t("title")} lead={t("lead")}>
+      <p className={styles.swipeHint} aria-hidden="true">
+        {home("swipe")}
+      </p>
       <ul className={styles.team}>
         {team.map((m) => (
           <li key={m.key} className={styles.member}>
