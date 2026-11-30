@@ -9,5 +9,5 @@ import { assetUrl } from "@/lib/assets/url";
 export const team = [
   { key: "one", photo: assetUrl("/assets/photos/team/one.jpg") },
   { key: "two", photo: assetUrl("/assets/photos/team/two.jpg") },
-  { key: "three", photo: null },
+  { key: "three", photo: assetUrl("/assets/photos/team/three.jpg") },
 ] as const satisfies readonly { key: string; photo: string | null }[];
