@@ -184,9 +184,9 @@ const en: Messages = {
       title: "Team",
       lead: "The people who run your event from the first call to the last guest.",
       photoPending: "Photo coming soon",
-      one: { name: "Aziz Zhussipov", role: "Founder" },
+      one: { name: "Aziz Zhussipov", role: "Event manager" },
       two: { name: "Temirlan Zhumabekov", role: "Event manager" },
-      three: { name: "Name Surname", role: "Event manager" },
+      three: { name: "Arman Bibosynov", role: "Event manager" },
     },
     contact: {
       title: "Let’s discuss your event",
