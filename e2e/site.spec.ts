@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import fazendaPhotos from "../src/content/fazenda-photos.json";
 import { contentLanguage } from "../src/content/messages";
 import { allPaths, locales } from "./pages";
 
@@ -188,7 +189,7 @@ test("фазенда — карусель фото: листается, по к�
   await page.goto("/ru?quality=fallback");
   const block = page.locator("#fazenda");
   const track = block.getByRole("list", { name: "Фото фазенды — листайте" });
-  await expect(track.locator("li")).toHaveCount(15);
+  await expect(track.locator("li")).toHaveCount(fazendaPhotos.length);
   await block.getByRole("button", { name: "Следующие фото" }).click();
   await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
   await track.locator("a").first().click();

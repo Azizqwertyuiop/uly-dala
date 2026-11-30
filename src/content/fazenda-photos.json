@@ -73,5 +73,20 @@
     "name": "15",
     "width": 1200,
     "height": 1600
+  },
+  {
+    "name": "16",
+    "width": 1080,
+    "height": 1346
+  },
+  {
+    "name": "17",
+    "width": 1080,
+    "height": 1350
+  },
+  {
+    "name": "18",
+    "width": 1125,
+    "height": 1500
   }
 ]
