@@ -414,17 +414,36 @@
   font-size: clamp(17px, 1.2vw, 20px);
 }
 
+/* Скриншоты разной высоты — колонками, целиком (без обрезки). */
 .reviewShots {
-  display: grid;
-  gap: var(--grid-gutter);
   margin: 0;
   padding: 0;
   list-style: none;
+  columns: 1;
+  column-gap: var(--grid-gutter);
 }
 
-@media (min-width: 768px) {
+.reviewShot {
+  margin-bottom: var(--grid-gutter);
+  break-inside: avoid;
+}
+
+.reviewShot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+@media (min-width: 600px) {
   .reviewShots {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .reviewShots {
+    columns: 3;
   }
 }
 

@@ -33,6 +33,7 @@
     "assets:ktx2-worker": "node scripts/ktx2-worker.mjs",
     "assets:hash": "node scripts/hash-assets.mjs",
     "assets:photos": "node scripts/optimize-photos.mjs && node scripts/hash-assets.mjs",
+    "assets:reviews": "node scripts/optimize-reviews.mjs && node scripts/hash-assets.mjs",
     "assets:gallery": "node scripts/optimize-gallery.mjs && node scripts/hash-assets.mjs",
     "assets:team": "node scripts/optimize-team.mjs && node scripts/hash-assets.mjs",
     "assets:fazenda": "node scripts/optimize-gallery.mjs fazenda && node scripts/hash-assets.mjs"

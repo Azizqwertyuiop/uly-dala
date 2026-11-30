@@ -38,10 +38,10 @@ export const clientNames: readonly ({ ru: string; en: string } & Partial<
 export const MORE_CLIENTS = 10;
 
 /**
- * Фото отзывов: путь к файлу (public/assets/photos/reviews/, через assetUrl) или null —
- * пустая рамка. Заказчик загрузит позже.
+ * Фото отзывов — скриншоты от заказчика (30.11.2026), обрезанные до текста без номеров
+ * и имён контактов: scripts/optimize-reviews.mjs → src/content/review-shots.json.
  */
-export const reviewShots: readonly (string | null)[] = [null, null, null];
+export { default as reviewShots } from "./review-shots.json";
 export const reviews: readonly Review[] = [];
 
 /** На главной — не больше трёх отзывов (раздел 2). */

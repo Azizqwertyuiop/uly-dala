@@ -130,14 +130,15 @@ test("каждое изображение: размеры и описание (�
   }
 });
 
-test("«Нам доверяют»: клиенты названиями и рамки для фото отзывов", async ({ page }) => {
+test("«Нам доверяют»: клиенты названиями и скриншоты отзывов", async ({ page }) => {
   await page.goto("/ru?quality=fallback");
   const block = page.locator("#reviews");
   await expect(block.getByRole("heading", { level: 2 })).toHaveText("Нам доверяют");
   for (const name of ["БЦ Promenade", "Freedom Broker", "Hero’s Journey", "Клиника Aston"])
     await expect(block.getByText(name, { exact: true })).toBeVisible();
   await expect(block.getByText("и ещё более 10 клиентов")).toBeVisible();
-  await expect(block.getByText("Фото отзыва скоро")).toHaveCount(3);
+  await expect(block.getByText("Фото отзыва скоро")).toHaveCount(0);
+  await expect(block.getByRole("img", { name: /Отзыв клиента/ })).toHaveCount(5);
 });
 
 test("контакты: WhatsApp, два телефона, почта, два Instagram — в заявке, футере и меню", async ({

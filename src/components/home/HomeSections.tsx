@@ -141,20 +141,17 @@ export async function Clients() {
       <div className={styles.proof}>
         <h3 className={styles.subTitle}>{t("reviewsLabel")}</h3>
         <ul className={styles.reviewShots}>
-          {reviewShots.map((src, i) => (
-            <li key={i} className={styles.memberPhoto}>
-              {src ? (
-                // eslint-disable-next-line @next/next/no-img-element -- фото отзыва
-                <img
-                  src={src}
-                  alt={t("reviewAlt", { n: i + 1 })}
-                  width={800}
-                  height={1000}
-                  loading="lazy"
-                />
-              ) : (
-                <span className={styles.memberPending}>{t("reviewPending")}</span>
-              )}
+          {reviewShots.map((shot, i) => (
+            <li key={shot.name} className={styles.reviewShot}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- скриншот отзыва */}
+              <img
+                src={assetUrl(`/assets/photos/reviews/${shot.name}.jpg`)}
+                alt={t("reviewAlt", { n: i + 1 })}
+                width={shot.width}
+                height={shot.height}
+                loading="lazy"
+                decoding="async"
+              />
             </li>
           ))}
         </ul>
