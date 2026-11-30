@@ -22,7 +22,7 @@ type UiState = {
   hydrate: () => () => void;
 };
 
-export const UI_MODE_KEY = "uly-dala:ui-mode";
+export const UI_MODE_KEY = "uly-dala:ui-mode-v2";
 
 function readStoredMode(): UiMode | null {
   try {

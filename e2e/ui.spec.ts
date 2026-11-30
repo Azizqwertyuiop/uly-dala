@@ -104,7 +104,7 @@ test.describe("меню", () => {
     await expect(page.locator("html")).not.toHaveAttribute("data-menu-open", /.*/);
   });
 
-  test("содержит разделы, страницы, языки, звук, «Коротко», контакты", async ({ page }) => {
+  test("содержит разделы, страницы, языки, контакты; без «Звука» и «Коротко»", async ({ page }) => {
     await page.goto("/ru");
     await menuButton(page).click();
     const menu = dialog(page);
@@ -124,11 +124,9 @@ test.describe("меню", () => {
     await expect(menu.locator('a[href*="/services/"]')).toHaveCount(0);
     await expect(menu.locator('a[href="/ru/fazenda"]')).toHaveCount(1);
     await expect(menu.locator('a[hreflang="kk"]')).toHaveCount(1);
-    await expect(menu.getByRole("button", { name: /Звук/ })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-    await expect(menu.getByRole("button", { name: /Коротко/ })).toHaveCount(1);
+    // «Звук» и «Коротко» убраны из меню (решение заказчика 30.11.2026).
+    await expect(menu.getByRole("button", { name: /Звук/ })).toHaveCount(0);
+    await expect(menu.getByRole("button", { name: /Коротко/ })).toHaveCount(0);
     await expect(menu.getByText("Алматы")).toBeVisible();
   });
 
@@ -138,20 +136,6 @@ test.describe("меню", () => {
     await dialog(page).getByRole("link", { name: "Галерея" }).click();
     await expect(dialog(page)).toBeHidden();
     await expect(page).toHaveURL(/#gallery$/);
-  });
-
-  test("звук по умолчанию выключен и не запоминается", async ({ page }) => {
-    await page.goto("/ru");
-    await menuButton(page).click();
-    const sound = dialog(page).getByRole("button", { name: /Звук/ });
-    await sound.click();
-    await expect(sound).toHaveAttribute("aria-pressed", "true");
-    await page.reload();
-    await menuButton(page).click();
-    await expect(dialog(page).getByRole("button", { name: /Звук/ })).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
   });
 
   test("без ошибок доступности в открытом состоянии", async ({ page }) => {
@@ -168,29 +152,10 @@ test.describe("меню", () => {
 });
 
 test.describe("режим «Коротко» (uiMode)", () => {
-  test("переключается в меню и запоминается", async ({ page }) => {
-    await page.goto("/ru");
-    await expect(page.locator("html")).toHaveAttribute("data-mode", "cinematic");
-    await menuButton(page).click();
-    const toggle = dialog(page).getByRole("button", { name: /Коротко/ });
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("html")).toHaveAttribute("data-mode", "brief");
-
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-mode", "brief");
-  });
-
   test("включается сам при prefers-reduced-motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/ru");
     await expect(page.locator("html")).toHaveAttribute("data-mode", "brief");
-    await menuButton(page).click();
-    await expect(dialog(page).getByRole("button", { name: /Коротко/ })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
   });
 });
 

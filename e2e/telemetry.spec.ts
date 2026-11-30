@@ -47,9 +47,7 @@ const sent = async <T>(page: Page, path: string): Promise<T[]> =>
     .map((s) => JSON.parse(s.body) as T);
 
 test.describe("аналитика: события видны в отладке и принимаются сервером", () => {
-  test("развилка, CTA с главой, меню, звук, «Коротко», бриф по полям, ошибка, без персональных данных", async ({
-    page,
-  }) => {
+  test("CTA, меню, бриф по полям, ошибка, без персональных данных", async ({ page }) => {
     const debugLines: string[] = [];
     page.on("console", (m) => {
       if (m.text().startsWith("[analytics]")) debugLines.push(m.text());
@@ -72,11 +70,8 @@ test.describe("аналитика: события видны в отладке �
       .first()
       .click();
 
-    // Меню: звук и «Коротко».
+    // Меню (без «Звука» и «Коротко» — убраны 30.11.2026).
     await menuButton(page).click();
-    const menu = page.getByRole("dialog");
-    await menu.getByRole("button", { name: /Звук/ }).click();
-    await menu.getByRole("button", { name: /Коротко/ }).click();
     await page.keyboard.press("Escape");
 
     // Бриф: начало, поля, отправка с ошибкой.
@@ -94,8 +89,6 @@ test.describe("аналитика: события видны в отладке �
           "quality",
           "cta",
           "menu_open",
-          "sound",
-          "brief_mode",
           "brief_start",
           "brief_field",
           "brief_error",
@@ -103,7 +96,6 @@ test.describe("аналитика: события видны в отладке �
       );
     const list = await events(page);
     expect(list.find((e) => e.name === "cta")?.props).toEqual({ cta: "brief", place: "assembly" });
-    expect(list.find((e) => e.name === "brief_mode")?.props).toEqual({ on: true });
     expect(list.filter((e) => e.name === "brief_field").map((e) => e.props)).toEqual(
       expect.arrayContaining([
         { form: "brief", field: "eventType", value: "conference" },

@@ -83,7 +83,7 @@ test.describe("проявление светом", () => {
   });
 
   test("режим «Коротко» — без проявления", async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("uly-dala:ui-mode", "brief"));
+    await page.addInitScript(() => localStorage.setItem("uly-dala:ui-mode-v2", "brief"));
     await page.goto("/ru");
     await expect(page.locator("html")).not.toHaveAttribute("data-reveal", /.*/);
   });

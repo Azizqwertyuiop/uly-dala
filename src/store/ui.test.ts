@@ -12,7 +12,7 @@ function setupBrowser({
   storageThrows?: boolean;
 }) {
   const listeners: Listener[] = [];
-  const data = new Map<string, string>(stored ? [["uly-dala:ui-mode", stored]] : []);
+  const data = new Map<string, string>(stored ? [["uly-dala:ui-mode-v2", stored]] : []);
   const storage = {
     getItem: (key: string) => {
       if (storageThrows) throw new Error("SecurityError");
@@ -85,7 +85,7 @@ describe("uiMode", () => {
     expect(store.getState().uiMode).toBe("cinematic");
 
     store.getState().setUiMode("brief");
-    expect(env.data.get("uly-dala:ui-mode")).toBe("brief");
+    expect(env.data.get("uly-dala:ui-mode-v2")).toBe("brief");
     env.fireMotionChange(false);
     expect(store.getState().uiMode).toBe("brief");
   });

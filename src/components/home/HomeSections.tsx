@@ -236,9 +236,38 @@ export async function Steps() {
 /** Фото фазенды для карусели (npm run assets:fazenda); пока пусто — один снимок праздника. */
 const fazendaPhotos = fazendaPhotosJson as { name: string; width: number; height: number }[];
 
-export async function Fazenda() {
+/** Карусель фото фазенды — на главной и на странице /fazenda (заказчик, 30.11.2026). */
+export async function FazendaCarousel() {
   const t = await getTranslations("home.fazenda");
   const g = await getTranslations("home.gallery");
+  const total = fazendaPhotos.length;
+  if (total === 0) return null;
+  return (
+    <GalleryGrid
+      photos={fazendaPhotos.map((p, i) => ({
+        thumb: assetUrl(`/assets/photos/fazenda/${p.name}-thumb.jpg`),
+        full: assetUrl(`/assets/photos/fazenda/${p.name}-full.jpg`),
+        width: p.width,
+        height: p.height,
+        alt: t("photos.alt", { n: i + 1 }),
+        open: t("photos.open", { n: i + 1, total }),
+        counter: g("counter", { n: i + 1, total }),
+      }))}
+      labels={{
+        dialog: t("photos.dialog"),
+        close: g("close"),
+        prev: g("prev"),
+        next: g("next"),
+        carousel: t("photos.carousel"),
+        scrollPrev: g("scrollPrev"),
+        scrollNext: g("scrollNext"),
+      }}
+    />
+  );
+}
+
+export async function Fazenda() {
+  const t = await getTranslations("home.fazenda");
   const w = await getTranslations("world");
   const locale = (await getLocale()) as Locale;
   const photo = hasFormatPhoto("private-party");
@@ -248,26 +277,7 @@ export async function Fazenda() {
       <div className={styles.fazenda}>
         {total > 0 ? (
           <div className={styles.fazendaMedia}>
-            <GalleryGrid
-              photos={fazendaPhotos.map((p, i) => ({
-                thumb: assetUrl(`/assets/photos/fazenda/${p.name}-thumb.jpg`),
-                full: assetUrl(`/assets/photos/fazenda/${p.name}-full.jpg`),
-                width: p.width,
-                height: p.height,
-                alt: t("photos.alt", { n: i + 1 }),
-                open: t("photos.open", { n: i + 1, total }),
-                counter: g("counter", { n: i + 1, total }),
-              }))}
-              labels={{
-                dialog: t("photos.dialog"),
-                close: g("close"),
-                prev: g("prev"),
-                next: g("next"),
-                carousel: t("photos.carousel"),
-                scrollPrev: g("scrollPrev"),
-                scrollNext: g("scrollNext"),
-              }}
-            />
+            <FazendaCarousel />
           </div>
         ) : (
           photo && (

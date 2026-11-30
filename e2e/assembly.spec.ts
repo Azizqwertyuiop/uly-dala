@@ -154,7 +154,7 @@ test("первый экран: кто мы и заявка видны сразу
 test("режим «Коротко»: четыре статичных кадра этапов, без закреплённого экрана", async ({
   page,
 }) => {
-  await page.addInitScript(() => localStorage.setItem("uly-dala:ui-mode", "brief"));
+  await page.addInitScript(() => localStorage.setItem("uly-dala:ui-mode-v2", "brief"));
   await page.goto("/ru");
   const frames = page.locator("#assembly [data-part] img");
   await expect(frames).toHaveCount(4);

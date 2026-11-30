@@ -12,8 +12,9 @@ test("страница ссылается на ассеты с хешем; он�
   request,
 }) => {
   await page.goto("/ru/fazenda");
-  const src = await page.locator('img[src*="/assets/placeholders/"]').first().getAttribute("src");
-  expect(src).toMatch(/^\/assets\/placeholders\/fazenda\.[0-9a-f]{10}\.svg$/);
+  // Фото фазенды в карусели (заглушка-картинка заменена фото 30.11.2026).
+  const src = await page.locator('img[src*="/assets/photos/fazenda/"]').first().getAttribute("src");
+  expect(src).toMatch(/^\/assets\/photos\/fazenda\/01-thumb\.[0-9a-f]{10}\.jpg$/);
   const img = await request.get(src!);
   expect(img.status()).toBe(200);
   expect(img.headers()["cache-control"]).toBe("public, max-age=31536000, immutable");

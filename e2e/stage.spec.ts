@@ -176,7 +176,7 @@ test.describe("уровни качества", () => {
     });
     await expect(page.locator("[data-canvas-root] canvas")).toHaveCount(0);
 
-    await page.addInitScript(() => localStorage.setItem("uly-dala:ui-mode", "brief"));
+    await page.addInitScript(() => localStorage.setItem("uly-dala:ui-mode-v2", "brief"));
     await page.goto("/ru?quality=high");
     await page.waitForTimeout(2_000);
     await expect(page.locator("html")).toHaveAttribute("data-canvas", "off");

@@ -36,7 +36,6 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
             <h1 className={type.chapterTitle} data-reveal="">
               {t("title")}
             </h1>
-            <p className={type.pending}>{t("draftNote")}</p>
           </div>
           {sections.map((section) => (
             <section

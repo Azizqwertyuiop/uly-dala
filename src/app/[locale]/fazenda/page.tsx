@@ -5,14 +5,13 @@ import { WORLD_ZONES as zones } from "@/canvas/world/timeline";
 import { extrasCapacity, FAZENDA_EXTRAS } from "@/content/fazenda";
 import { BriefLink } from "@/components/brief/BriefLink";
 import { briefFallbackHref } from "@/components/brief/briefProps";
-import { SceneImage } from "@/components/ui/SceneImage";
+import { FazendaCarousel } from "@/components/home/HomeSections";
 import layout from "@/components/ui/layout.module.css";
 import type from "@/components/ui/type.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { placeLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { resolveLocale } from "@/lib/intl/locale";
-import { assetUrl } from "@/lib/assets/url";
 
 export async function generateMetadata({
   params,
@@ -54,14 +53,8 @@ export default async function FazendaPage({ params }: PageProps<"/[locale]/fazen
         </div>
       </div>
 
-      <SceneImage
-        src={assetUrl("/assets/placeholders/fazenda.svg")}
-        alt={world("sceneAlt")}
-        width={1600}
-        height={900}
-        priority
-        sizes="100vw"
-      />
+      {/* Фото фазенды — та же карусель, что на главной (заказчик, 30.11.2026). */}
+      <FazendaCarousel />
 
       <section className={pageStyles.section} aria-labelledby="zones-title">
         <h2 id="zones-title" className={type.subTitle}>

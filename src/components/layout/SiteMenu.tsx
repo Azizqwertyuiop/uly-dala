@@ -5,7 +5,6 @@ import { track } from "@/lib/analytics/track";
 import type { Locale } from "@/lib/i18n";
 import { Link } from "@/lib/intl/navigation";
 import { useHydrated } from "@/lib/useHydrated";
-import { useUiStore } from "@/store/ui";
 import layout from "@/components/ui/layout.module.css";
 import type from "@/components/ui/type.module.css";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -62,11 +61,6 @@ export function SiteMenu({
   const closeRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(true);
 
-  const uiMode = useUiStore((s) => s.uiMode);
-  const toggleUiMode = useUiStore((s) => s.toggleUiMode);
-  const soundEnabled = useUiStore((s) => s.soundEnabled);
-  const setSound = useUiStore((s) => s.setSound);
-
   const show = () => {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
@@ -118,12 +112,6 @@ export function SiteMenu({
       </a>
     );
   }
-
-  const state = (value: boolean) => (
-    <span className={styles.toggleState} aria-hidden="true">
-      {value ? labels.on : labels.off}
-    </span>
-  );
 
   return (
     <>
@@ -207,37 +195,6 @@ export function SiteMenu({
                 names={languageNames}
                 className={styles.languages}
               />
-
-              <h3 className={type.eyebrow}>{labels.settings}</h3>
-              <div>
-                {/* Звук — SoundController (Web Audio): включается только этой кнопкой. */}
-                <button
-                  type="button"
-                  className={styles.toggle}
-                  aria-pressed={soundEnabled}
-                  aria-describedby="menu-sound-hint"
-                  onClick={() => setSound(!soundEnabled)}
-                >
-                  <span>{labels.sound}</span>
-                  {state(soundEnabled)}
-                  <span id="menu-sound-hint" className={`${type.caption} ${styles.toggleHint}`}>
-                    {labels.soundHint}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  className={styles.toggle}
-                  aria-pressed={uiMode === "brief"}
-                  aria-describedby="menu-brief-hint"
-                  onClick={toggleUiMode}
-                >
-                  <span>{labels.briefMode}</span>
-                  {state(uiMode === "brief")}
-                  <span id="menu-brief-hint" className={`${type.caption} ${styles.toggleHint}`}>
-                    {labels.briefModeHint}
-                  </span>
-                </button>
-              </div>
             </div>
 
             <div className={styles.group}>
